@@ -492,7 +492,7 @@ async function guiTinNhan() {
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
     try {
-        const response = await fetch("http://127.0.0.1:5001/api/chat", {
+        const response = await fetch("https://tam-giang-ai.onrender.com/api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
