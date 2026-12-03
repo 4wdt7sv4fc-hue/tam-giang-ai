@@ -4,12 +4,14 @@ from flask import Flask, jsonify, request
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from flask_cors import CORS
 
 # Đọc API Key
 load_dotenv()
 api_key = os.getenv("GOOGLE_API_KEY")
 
 app = Flask(__name__)
+CORS(app)
 
 # Cấu hình Gemini và tự thử lại khi máy chủ quá tải
 client = None
