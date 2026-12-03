@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c4946">
+  <title>TAM GIANG AI – SMART ECO TOURISM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">TG</span><span>TAM GIANG <small>AI · SMART ECO TOURISM</small></span></a>
+  
+<nav>
+  <a href="#home" data-en="Home">Trang chủ</a>
+  <a href="#places" data-en="Destinations">Địa điểm</a>
+  <a href="#features" data-en="AI Features">Tính năng AI</a>
+  <a href="#green-mission" data-en="Green Mission">Nhiệm vụ xanh</a>
+  <a href="#about" data-en="About">Giới thiệu</a>
+</nav>
+
+  <div class="header-actions"><button class="utility-btn" id="languageToggle" type="button" aria-label="Switch language">EN</button><button class="utility-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button><a class="nav-cta" href="#places" data-en="Explore now">Khám phá ngay</a></div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <div class="eyebrow hero-eyebrow"><span></span><span data-en="SMART ECO-TOURISM · HUE">DU LỊCH SINH THÁI THÔNG MINH · HUẾ</span></div>
+      <h1 data-en="Discover Tam Giang<br><em>your own way.</em>">Khám phá Tam Giang<br><em>theo cách của bạn.</em></h1>
+      <p data-en="Experience nature, discover local culture and support responsible tourism with TAM GIANG AI.">Trải nghiệm thiên nhiên, tìm hiểu văn hóa bản địa và lan tỏa những hành động du lịch có trách nhiệm cùng TAM GIANG AI.</p>
+      <div class="hero-actions"><a class="button primary" href="#places" data-en="Explore destinations">Khám phá địa điểm <b>↗</b></a><a class="button glass-button" href="#features" data-en="Discover AI features">Tìm hiểu tính năng AI</a></div>
+      <div class="hero-note"><span class="dot"></span><span data-en="Early prototype · Data is being improved">Bản thử nghiệm ban đầu · Dữ liệu đang được hoàn thiện</span></div>
+    </div>
+    <div class="hero-photo-caption"><span>HUE · VIET NAM</span><strong>TAM GIANG LAGOON</strong></div>
+  </section>
+  <section class="intro-strip"><div><strong>01</strong><span data-en="Explore nature">Khám phá thiên nhiên</span></div><div><strong>02</strong><span data-en="Respect local culture">Trân trọng văn hóa</span></div><div><strong>03</strong><span data-en="Travel responsibly">Du lịch có trách nhiệm</span></div></section>
+  <section class="section" id="places">
+    <div class="section-heading"><div><div class="eyebrow" data-en="FEATURED DESTINATIONS">ĐIỂM ĐẾN NỔI BẬT</div><h2 data-en="Choose where to explore">Chọn nơi bạn muốn khám phá</h2><p data-en="Search the project's destination database.">Tìm kiếm trong danh sách địa điểm của dự án.</p></div>
+      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm địa điểm..." data-en-placeholder="Search destinations..." aria-label="Tìm địa điểm"></label></div>
+    <div class="filters"><button class="filter active" data-filter="all" data-en="All">Tất cả</button><button class="filter" data-filter="nature" data-en="Nature">Thiên nhiên</button><button class="filter" data-filter="culture" data-en="Culture">Văn hóa</button><button class="filter" data-filter="community" data-en="Community">Cộng đồng</button></div>
+    <div class="place-grid" id="placeGrid"></div>
+    <p class="data-note" data-en="Note: This is an initial list from the project's database. Access conditions, coordinates and visitor activities must be verified before real-world use.">Lưu ý: Đây là danh sách địa điểm sơ khai từ cơ sở dữ liệu dự án. Thông tin tiếp cận, tọa độ và hoạt động tham quan cần được xác minh trước khi sử dụng thực tế.</p>
+  </section>
+  <section class="section map-section" id="map"><div class="section-heading"><div><div class="eyebrow" data-en="ECO-TOURISM MAP">BẢN ĐỒ DU LỊCH SINH THÁI</div><h2 data-en="Explore the Tam Giang lagoon area">Khám phá vùng đầm phá Tam Giang</h2><p data-en="Discover natural, cultural and community destinations.">Tìm hiểu các địa điểm thiên nhiên, văn hóa và cộng đồng.</p></div></div><div id="leafletMap"></div><p class="data-note" data-en="Prototype map – coordinates need field verification.">Bản đồ thử nghiệm – tọa độ cần được xác minh thực tế.</p></section>
+  <section class="section route-section" id="smart-route"><div class="section-heading"><div><div class="eyebrow">AI SMART ROUTE</div><h2 data-en="Design your own journey">Thiết kế hành trình của riêng bạn</h2><p data-en="Explore Tam Giang based on your interests, time and choices.">Khám phá Tam Giang theo sở thích, thời gian và lựa chọn của bạn.</p></div></div>
+    <div class="route-panel"><div class="route-mode"><button class="route-mode-btn active" data-mode="automatic" data-en="✨ AI plans for me">✨ AI tự thiết kế</button><button class="route-mode-btn" data-mode="manual" data-en="📍 I choose destinations">📍 Tôi tự chọn địa điểm</button></div>
+      <div class="route-form"><div class="route-field"><label for="routeTime" data-en="Visit duration">Thời gian tham quan</label><select id="routeTime"><option value="half" data-en="Half a day">Nửa ngày</option><option value="one" data-en="One day">Một ngày</option><option value="two" data-en="Two days">Hai ngày</option></select></div>
+        <div class="route-field"><label for="routeInterest" data-en="Travel interest">Sở thích du lịch</label><select id="routeInterest"><option value="all" data-en="Mixed exploration">Khám phá tổng hợp</option><option value="nature" data-en="Nature and ecology">Thiên nhiên và sinh thái</option><option value="culture" data-en="Culture and history">Văn hóa và lịch sử</option><option value="community" data-en="Community experiences">Trải nghiệm cộng đồng</option></select></div>
+        <div class="route-field"><label for="routeTransport" data-en="Transportation">Phương tiện di chuyển</label><select id="routeTransport"><option value="motorbike" data-en="Motorbike">Xe máy</option><option value="car" data-en="Car">Ô tô</option><option value="bicycle" data-en="Bicycle">Xe đạp</option></select></div></div>
+      <div id="manualPlaceSelection" hidden><h3 data-en="Choose the places you want to visit">Chọn những địa điểm bạn muốn ghé thăm</h3><p data-en="You can select multiple destinations.">Bạn có thể chọn nhiều địa điểm trong danh sách.</p><div id="routePlaceOptions"></div></div>
+      <button class="button primary route-submit" id="createRouteBtn" data-en="Create itinerary">Tạo hành trình <b>↗</b></button>
+      <div id="routeResult" class="route-result" aria-live="polite"><div class="route-empty"><span>🧭</span><h3 data-en="Your itinerary will appear here">Hành trình của bạn sẽ xuất hiện tại đây</h3><p data-en="Choose your preferences and click “Create itinerary” to begin.">Hãy chọn sở thích và nhấn “Tạo hành trình” để bắt đầu.</p></div></div>
+      <div class="ai-chat"><div class="ai-chat-heading"><span class="ai-chat-icon">🤖</span><div><h3>AI ECO TRAVEL ASSISTANT</h3><p data-en="Your Tam Giang eco-tourism assistant">Trợ lý du lịch sinh thái Tam Giang</p></div></div>
+        <div id="chatMessages" class="chat-messages"><div class="chat-message ai-message" data-en="Hello! I am the Tam Giang travel assistant. What would you like to explore today?">Xin chào! Tôi là trợ lý du lịch Tam Giang. Bạn muốn khám phá điều gì hôm nay?</div></div>
+        
+<div class="chat-input-area">
+  <input
+    type="text"
+    id="chatInput"
+    placeholder="Hỏi AI về địa điểm, lịch trình..."
+    data-en-placeholder="Ask about destinations or itineraries..."
+  >
+
+  <button id="voiceBtn" type="button" title="Nói với AI">
+    🎤
+  </button>
+
+  <button id="voiceToggleBtn" type="button" title="Bật hoặc tắt giọng đọc">
+    🔊
+  </button>
+
+  <button id="sendChatBtn" type="button" data-en="Send ➤">
+    Gửi ➤
+  </button>
+</div>
+
+<p id="voiceStatus" aria-live="polite"></p>
+
+        <div class="chat-suggestions"><button type="button" data-question="Tôi có một ngày ở Tam Giang, nên đi đâu?" data-question-en="I have one day in Tam Giang. Where should I go?" data-en="Suggest a one-day tour">Gợi ý tour một ngày</button><button type="button" data-question="Giới thiệu những địa điểm thiên nhiên ở Tam Giang." data-question-en="Introduce natural destinations in Tam Giang." data-en="Explore nature">Khám phá thiên nhiên</button><button type="button" data-question="Tôi muốn tìm hiểu văn hóa địa phương." data-question-en="I want to learn about local culture." data-en="Discover local culture">Tìm hiểu văn hóa</button></div>
+      </div>
+    </div>
+  </section>
+  
+<section class="section green-mission-section" id="green-mission">
+  <div class="section-heading">
+    <span class="eyebrow" data-en="MAKE A DIFFERENCE">HÀNH ĐỘNG VÌ THIÊN NHIÊN</span>
+    <h2 data-en="AI Green Mission">AI Green Mission – Nhiệm vụ xanh</h2>
+    <p data-en="Complete small green actions to protect Tam Giang Lagoon.">
+      Hoàn thành những hành động nhỏ để góp phần bảo vệ hệ sinh thái đầm phá Tam Giang.
+    </p>
+  </div>
+
+  <div class="mission-summary">
+    <div class="mission-stat">
+      <span>🌱</span>
+      <strong id="ecoPoints">0</strong>
+      <p data-en="Eco Points">Điểm xanh</p>
+    </div>
+    <div class="mission-stat">
+      <span>✅</span>
+      <strong id="completedTasks">0/4</strong>
+      <p data-en="Completed Tasks">Nhiệm vụ hoàn thành</p>
+    </div>
+    <div class="mission-stat">
+      <span>🏅</span>
+      <strong id="greenBadges">0</strong>
+      <p data-en="Green Badges">Huy hiệu xanh</p>
+    </div>
+  </div>
+
+  <div class="mission-content">
+    <div class="mission-card">
+      <h3 data-en="🌿 Daily Green Tasks">🌿 Nhiệm vụ xanh hằng ngày</h3>
+      <p data-en="Choose an action and mark it when completed.">
+        Hãy chọn một hành động và đánh dấu khi bạn đã hoàn thành.
+      </p>
+
+      <div class="mission-task">
+        <div>
+          <strong data-en="Keep destinations clean">Không xả rác tại điểm du lịch</strong>
+          <small data-en="Protect the natural landscape">Bảo vệ cảnh quan thiên nhiên</small>
+        </div>
+        <button class="mission-complete" data-task="1" type="button">+10 điểm</button>
+      </div>
+
+      <div class="mission-task">
+        <div>
+          <strong data-en="Use a reusable water bottle">Sử dụng bình nước cá nhân</strong>
+          <small data-en="Reduce single-use plastic">Hạn chế nhựa dùng một lần</small>
+        </div>
+        <button class="mission-complete" data-task="2" type="button">+10 điểm</button>
+      </div>
+
+      <div class="mission-task">
+        <div>
+          <strong data-en="Avoid single-use plastic">Hạn chế đồ nhựa dùng một lần</strong>
+          <small data-en="Choose eco-friendly alternatives">Ưu tiên sản phẩm thân thiện môi trường</small>
+        </div>
+        <button class="mission-complete" data-task="3" type="button">+10 điểm</button>
+      </div>
+
+      <div class="mission-task">
+        <div>
+          <strong data-en="Share a green message">Chia sẻ thông điệp bảo tồn</strong>
+          <small data-en="Encourage others to protect nature">Lan tỏa ý thức bảo vệ thiên nhiên</small>
+        </div>
+        <button class="mission-complete" data-task="4" type="button">+10 điểm</button>
+      </div>
+    </div>
+
+    <div class="mission-card mission-impact">
+      <h3 data-en="🌏 Your Eco Impact">🌏 Tác động xanh của bạn</h3>
+      <div class="impact-icon">🌳</div>
+      <h4 data-en="Every action matters!">Mỗi hành động đều có ý nghĩa!</h4>
+      <p data-en="Your small actions can inspire a greener Tam Giang.">
+        Những hành động nhỏ hôm nay có thể góp phần xây dựng một Tam Giang xanh hơn.
+      </p>
+      <div class="badge-display" id="badgeDisplay">
+        <span>🔒</span>
+        <span data-en="Complete tasks to unlock badges">Hoàn thành nhiệm vụ để mở khóa huy hiệu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="ai-section" id="features"><div class="ai-copy"><div class="eyebrow light" data-en="SMART TRAVEL ASSISTANT">TRỢ LÝ DU LỊCH THÔNG MINH</div><h2 data-en="Four AI features.<br><em>One meaningful journey.</em>">Bốn tính năng AI.<br><em>Một hành trình ý nghĩa.</em></h2><p data-en="Designed to help visitors plan trips, learn about local life and choose environmentally responsible actions.">Các tính năng được thiết kế để hỗ trợ du khách lên kế hoạch, tìm hiểu địa phương và lựa chọn hành động thân thiện với môi trường.</p></div>
+    <div class="feature-list"><article><span>01</span><div><h3>AI SMART ROUTE</h3><p data-en="Suggests itineraries based on interests and available time.">Gợi ý hành trình theo sở thích và thời gian dự kiến.</p></div></article><article><span>02</span><div><h3>AI ECOGUIDE</h3><p data-en="Answers questions about ecology, culture and local life.">Giải đáp thông tin về sinh thái, văn hóa và đời sống địa phương.</p></div></article><article><span>03</span><div><h3>AI GREEN MISSION</h3><p data-en="Suggests suitable responsible-tourism actions.">Đề xuất hành động du lịch có trách nhiệm phù hợp.</p></div></article><article><span>04</span><div><h3>AI FEEDBACK</h3><p data-en="Collects and analyzes feedback to improve the experience.">Thu thập và phân tích phản hồi để cải thiện trải nghiệm.</p></div></article></div>
+  </section>
+  
+<section class="section feedback-section" id="feedback">
+  <div class="section-heading">
+    <span class="eyebrow" data-en="YOUR VOICE MATTERS">LẮNG NGHE TỪ BẠN</span>
+    <h2 data-en="AI Feedback">AI Feedback – Đánh giá trải nghiệm</h2>
+    <p data-en="Share your experience and help make Tam Giang greener.">
+      Chia sẻ trải nghiệm của bạn để góp phần xây dựng du lịch Tam Giang xanh và bền vững hơn.
+    </p>
+  </div>
+
+  <div class="feedback-container">
+    <div class="feedback-card">
+      <h3 data-en="📝 Send your feedback">📝 Gửi đánh giá của bạn</h3>
+
+      <label for="feedbackName" data-en="Your name">Tên của bạn</label>
+      <input id="feedbackName" type="text" placeholder="Nhập tên của bạn">
+
+      <label for="feedbackPlace" data-en="Destination">Địa điểm trải nghiệm</label>
+      <select id="feedbackPlace">
+        <option value="">-- Chọn địa điểm --</option>
+        <option>Rú Chá</option>
+        <option>Đầm Chuồn</option>
+        <option>Phá Tam Giang</option>
+        <option>Thuận An</option>
+        <option>Ngư Mỹ Thạnh</option>
+        <option>Cồn Tộc</option>
+      </select>
+
+      <label data-en="Your rating">Mức độ hài lòng</label>
+      <div class="feedback-stars">
+        <label><input type="radio" name="feedbackRating" value="1"> ⭐ 1</label>
+        <label><input type="radio" name="feedbackRating" value="2"> ⭐ 2</label>
+        <label><input type="radio" name="feedbackRating" value="3"> ⭐ 3</label>
+        <label><input type="radio" name="feedbackRating" value="4"> ⭐ 4</label>
+        <label><input type="radio" name="feedbackRating" value="5"> ⭐ 5</label>
+      </div>
+
+      <label for="feedbackEco" data-en="Environmental friendliness">Đánh giá môi trường</label>
+      <select id="feedbackEco">
+        <option value="">-- Chọn đánh giá --</option>
+        <option value="Tốt">Tốt</option>
+        <option value="Bình thường">Bình thường</option>
+        <option value="Cần cải thiện">Cần cải thiện</option>
+      </select>
+
+      <label for="feedbackMessage" data-en="Your comments">Nhận xét và góp ý</label>
+      <textarea id="feedbackMessage" rows="5"
+        placeholder="Hãy chia sẻ trải nghiệm của bạn..."></textarea>
+
+      <button type="button" id="submitFeedback" class="feedback-submit">
+        Gửi đánh giá
+      </button>
+
+      <p id="feedbackNotice" aria-live="polite"></p>
+    </div>
+
+    <div class="feedback-card feedback-stat-card">
+      <h3 data-en="🌏 Community feedback">🌏 Ý kiến cộng đồng</h3>
+      <div class="feedback-stat">
+        <span>📩</span>
+        <strong id="feedbackCount">0</strong>
+        <p data-en="Total feedback">Tổng số đánh giá</p>
+      </div>
+      <div class="feedback-stat">
+        <span>⭐</span>
+        <strong id="feedbackAverage">0.0/5</strong>
+        <p data-en="Average rating">Điểm hài lòng trung bình</p>
+      </div>
+      <p data-en="Every comment helps improve sustainable tourism.">
+        Mỗi ý kiến đều góp phần cải thiện chất lượng du lịch bền vững.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <section class="about section" id="about"><div class="about-mark">TG<span>AI</span></div><div><div class="eyebrow" data-en="ABOUT THE PROJECT">VỀ DỰ ÁN</div><h2 data-en="Explore nature –<br>Respect culture – Work together to conserve.">Khám phá thiên nhiên –<br>Trân trọng văn hóa – Chung tay bảo tồn.</h2><p data-en="TAM GIANG AI aims to apply artificial intelligence to personalize eco-tourism experiences, raise awareness and encourage responsible tourism in the Tam Giang lagoon area, Hue City.">TAM GIANG AI hướng đến việc ứng dụng trí tuệ nhân tạo để cá nhân hóa trải nghiệm du lịch sinh thái, đồng thời nâng cao nhận thức và thúc đẩy hành vi du lịch có trách nhiệm tại vùng đầm phá Tam Giang, thành phố Huế.</p></div></section>
+</main>
+<footer><a class="brand" href="#home"><span class="brand-mark">TG</span><span>TAM GIANG <small>AI · SMART ECO TOURISM</small></span></a><span data-en="Prototype interface · 2026">Phiên bản giao diện sơ khai · 2026</span></footer>
+<div class="modal" id="placeModal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Đóng">×</button><div class="modal-tag" id="modalCode"></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-status" data-en="Detailed information and visitor access conditions are being updated.">Thông tin chi tiết và điều kiện đón khách đang được cập nhật.</div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script><script src="script.js"></script>
+</body></html>
